@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
+  {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{ $description := .Description | default site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with site.Params.shareImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  <meta name="theme-color" content="#12251f">
+  <link rel="icon" type="image/png" href="{{ "images/icon.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "images/icon.png" | relURL }}">
+  {{/* Processed as a template so font URLs work under any base path */}}
+  {{ with resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/site.css" . | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {{ if site.Params.reopening.active }}
+    <p class="announce"><strong>Under new management</strong> <span>Reopening {{ site.Params.reopening.when }}</span></p>
+  {{ end }}
+  {{ partial "header.html" . }}
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+</body>
+</html>

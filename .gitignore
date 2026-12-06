@@ -1,0 +1,7 @@
+.DS_Store
+
+# Hugo build output
+website/public/
+website/dist/
+website/resources/_gen/
+website/.hugo_build.lock

@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ $reopening := site.Params.reopening }}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Downtown Richmond, Kentucky</p>
+    {{ if $reopening.active }}
+      <h1>A new chapter on <em>Main Street.</em></h1>
+      <p class="lede">New management. Same address. We reopen in <strong>{{ $reopening.when }}</strong>.</p>
+    {{ else }}
+      <h1>Good company on <em>Main Street.</em></h1>
+      <p class="lede">Food and drinks at {{ index site.Params.address 0 }}.</p>
+    {{ end }}
+    <div class="actions">
+      <a class="button" href="#contact">Get in Touch</a>
+      <a class="button button-outline" href="{{ (site.GetPage "/menu").RelPermalink }}">Menu</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="{{ site.Params.heroImage | relURL }}" alt="The Millstone Social storefront on Main Street, lit up at night" width="1000" height="1400" fetchpriority="high">
+  </div>
+</section>
+
+<section class="welcome wrap">
+  <h2>{{ if $reopening.active }}We&rsquo;re setting the table.{{ else }}Welcome in.{{ end }}</h2>
+  <div class="prose">{{ .Content }}</div>
+</section>
+
+<section class="gallery wrap" aria-label="Photos">
+  <figure class="wide">
+    <img src="{{ "images/dining-room.jpg" | relURL }}" alt="Long tables set for dinner in the dining room" width="1400" height="1050" loading="lazy">
+  </figure>
+  <figure>
+    <img src="{{ "images/cocktail.jpg" | relURL }}" alt="A cocktail garnished with rosemary on a wooden table" width="900" height="1200" loading="lazy">
+  </figure>
+  <figure>
+    <img src="{{ "images/food-spread.jpg" | relURL }}" alt="A table filled with plates, including chicken and waffles" width="900" height="1200" loading="lazy">
+  </figure>
+  <figure>
+    <img src="{{ "images/creme-brulee.jpg" | relURL }}" alt="Cr&egrave;me br&ucirc;l&eacute;e topped with sliced strawberries" width="900" height="1200" loading="lazy">
+  </figure>
+</section>
+{{ end }}

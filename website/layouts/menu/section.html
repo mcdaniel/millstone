@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="page">
+  <h1>{{ .Title }}</h1>
+  {{ if and site.Params.reopening.active (not site.Params.reopening.showMenu) }}
+    <p class="lead">Our new menu is on the way. Check back before we reopen in {{ site.Params.reopening.when }}.</p>
+    <img class="page-photo" src="{{ "images/food-spread.jpg" | relURL }}" alt="A table filled with plates, including chicken and waffles" width="900" height="1200">
+  {{ else }}
+  <div class="lead">{{ .Content }}</div>
+
+  {{/* data/menu.json uses the Toast menus API V2 format */}}
+  {{ $menus := slice }}
+  {{ range hugo.Data.menu.menus }}
+    {{ if partial "menu-visible.html" . }}{{ $menus = $menus | append . }}{{ end }}
+  {{ end }}
+  {{ $multiple := gt (len $menus) 1 }}
+
+  {{ range $menus }}
+    {{ if $multiple }}<h2 class="menu-name">{{ .name }}</h2>{{ end }}
+    {{ range .menuGroups }}
+      {{ partial "menu-group.html" (dict "group" . "level" (cond $multiple 3 2)) }}
+    {{ end }}
+  {{ end }}
+  {{ end }}
+</article>
+{{ end }}

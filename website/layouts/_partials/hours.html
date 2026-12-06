@@ -1,0 +1,30 @@
+{{/* Renders data/hours.json (Toast restaurants API "schedules" object).
+     Consecutive days with the same hours are combined into one row. */}}
+{{ $schedules := hugo.Data.hours.schedules }}
+{{ $rows := slice }}
+{{ range slice "monday" "tuesday" "wednesday" "thursday" "friday" "saturday" "sunday" }}
+  {{ $time := "Closed" }}
+  {{ with index $schedules.weekSchedule . }}
+    {{ $day := index $schedules.daySchedules . }}
+    {{ if not $day }}{{ errorf "hours.json: no daySchedules entry named %q" . }}{{ end }}
+    {{ $time = printf "%s – %s" (partial "clock.html" $day.openTime) (partial "clock.html" $day.closeTime) }}
+  {{ end }}
+  {{ $name := title . }}
+  {{ $row := dict "first" $name "last" $name "time" $time }}
+  {{ with $rows }}
+    {{ $prev := index . (sub (len .) 1) }}
+    {{ if eq $prev.time $time }}
+      {{ $row = dict "first" $prev.first "last" $name "time" $time }}
+      {{ $rows = first (sub (len .) 1) . }}
+    {{ end }}
+  {{ end }}
+  {{ $rows = $rows | append (slice $row) }}
+{{ end }}
+<dl class="hours">
+  {{ range $rows }}
+    <div>
+      <dt>{{ .first }}{{ if ne .first .last }} – {{ .last }}{{ end }}</dt>
+      <dd>{{ .time }}</dd>
+    </div>
+  {{ end }}
+</dl>

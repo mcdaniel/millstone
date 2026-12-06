@@ -1,0 +1,28 @@
+{{/* Contact block, shown on every page */}}
+<footer class="site-footer" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Come find us.</h2>
+      <p>Questions about our reopening or anything else? Get in touch.</p>
+    </div>
+    <div>
+      <h3>Visit</h3>
+      <address>{{ range site.Params.address }}{{ . }}<br>{{ end }}</address>
+      <a href="https://www.google.com/maps/search/?api=1&query={{ delimit (append site.Params.address (slice site.Title)) ", " }}" rel="noopener">Get directions</a>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <a href="tel:+1{{ replaceRE `\D` "" site.Params.phone }}">{{ site.Params.phone }}</a><br>
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      {{ if and site.Params.reopening.active (not site.Params.reopening.showHours) }}
+        <p>New hours will be posted before we reopen.</p>
+      {{ else }}
+        {{ partial "hours.html" . }}
+      {{ end }}
+    </div>
+  </div>
+  <p class="wrap legal">&copy; {{ now.Year }} {{ site.Title }}</p>
+</footer>

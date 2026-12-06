@@ -1,0 +1,3 @@
+{{/* "21:00:00.000" -> "9pm" */}}
+{{ $t := time.AsTime (printf "2000-01-01T%s" .) }}
+{{ return (replace ($t.Format "3:04pm") ":00" "") }}

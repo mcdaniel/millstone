@@ -1,0 +1,60 @@
+{
+  "schedules": {
+    "daySchedules": {
+      "weekday": {
+        "scheduleName": "Weekday",
+        "openTime": "11:00:00.000",
+        "closeTime": "21:00:00.000",
+        "services": [
+          {
+            "name": "Weekday",
+            "hours": {
+              "startTime": "11:00:00.000",
+              "endTime": "21:00:00.000"
+            },
+            "overnight": false
+          }
+        ]
+      },
+      "weekend": {
+        "scheduleName": "Weekend",
+        "openTime": "11:00:00.000",
+        "closeTime": "22:00:00.000",
+        "services": [
+          {
+            "name": "Weekend",
+            "hours": {
+              "startTime": "11:00:00.000",
+              "endTime": "22:00:00.000"
+            },
+            "overnight": false
+          }
+        ]
+      },
+      "sunday": {
+        "scheduleName": "Sunday",
+        "openTime": "10:00:00.000",
+        "closeTime": "15:00:00.000",
+        "services": [
+          {
+            "name": "Sunday",
+            "hours": {
+              "startTime": "10:00:00.000",
+              "endTime": "15:00:00.000"
+            },
+            "overnight": false
+          }
+        ]
+      }
+    },
+    "weekSchedule": {
+      "monday": null,
+      "tuesday": "weekday",
+      "wednesday": "weekday",
+      "thursday": "weekday",
+      "friday": "weekend",
+      "saturday": "weekend",
+      "sunday": "sunday"
+    }
+  }
+}

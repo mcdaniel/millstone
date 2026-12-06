@@ -1,0 +1,3 @@
+{{/* True if a menu, group or item should appear on the website. */}}
+{{ $channel := site.Params.menuVisibility }}
+{{ return (or (not $channel) (in .visibility $channel)) }}
