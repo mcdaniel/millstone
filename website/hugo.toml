@@ -2,20 +2,34 @@ baseURL = "http://localhost:1313/"
 locale = "en-us"
 title = "Millstone Social"
 disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
 
 [params]
-  description = "Millstone Social, 122 E Main St in downtown Richmond, Kentucky. Under new management and reopening in mid-December."
+  # Home page title in search results and link previews
+  homeTitle = "Millstone Social | Restaurant & Bar in Downtown Richmond, KY"
+  description = "Millstone Social, 122 E Main St in downtown Richmond, Kentucky. Burgers, appetizers and a full bar, open Tuesday through Saturday, 11am to 1am."
   # Show only menu entries with this Toast visibility value; "" shows everything
   menuVisibility = "TOAST_ONLINE_ORDERING"
   address = ["122 E Main St", "Richmond, KY 40475"]
   phone = "859-575-7024"
   email = "info@jjmrg.com"
+  # Shown under the hours on every page
+  hoursNote = "Hours are subject to change. Sundays are coming in the new year."
   heroImage = "images/exterior-night.jpg"
   shareImage = "images/share.jpg"
 
+  # Business details for search engines (layouts/_partials/schema.html)
+  [params.business]
+    streetAddress = "122 E Main St"
+    locality = "Richmond"
+    region = "KY"
+    postalCode = "40475"
+    cuisine = ["American", "Burgers"]
+    priceRange = "$$"
+
   # Reopening mode. After opening, set active = false.
   [params.reopening]
-    active = true
+    active = false
     when = "mid-December"
     # While active, these stay hidden until the new details are confirmed
     showMenu = false

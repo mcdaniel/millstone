@@ -20,6 +20,13 @@
       {{ partial "menu-group.html" (dict "group" . "level" (cond $multiple 3 2)) }}
     {{ end }}
   {{ end }}
+
+  {{ if or .Params.after .Params.fine }}
+  <div class="menu-after">
+    {{ with .Params.after }}{{ . | markdownify }}{{ end }}
+    {{ with .Params.fine }}<p class="fine">{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</p>{{ end }}
+  </div>
+  {{ end }}
   {{ end }}
 </article>
 {{ end }}

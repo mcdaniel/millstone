@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ end }}
-  {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{ if site.Params.noindex }}<meta name="robots" content="noindex, nofollow">{{ else if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
+  {{ $title := cond .IsHome (site.Params.homeTitle | default site.Title) (printf "%s | %s" .Title site.Title) }}
   {{ $description := .Description | default site.Params.description }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
+  {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:url" content="{{ .Permalink }}">
   {{ with site.Params.shareImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
   <meta name="theme-color" content="#12251f">
@@ -20,6 +22,7 @@
   {{ with resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/site.css" . | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
+  {{ partial "schema.html" . }}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

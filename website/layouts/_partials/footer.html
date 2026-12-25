@@ -3,7 +3,7 @@
   <div class="wrap contact-grid">
     <div>
       <h2>Come find us.</h2>
-      <p>Questions about our reopening or anything else? Get in touch.</p>
+      <p>Questions, large parties or anything else? Get in touch.</p>
     </div>
     <div>
       <h3>Visit</h3>
@@ -21,6 +21,7 @@
         <p>New hours will be posted before we reopen.</p>
       {{ else }}
         {{ partial "hours.html" . }}
+        {{ with site.Params.hoursNote }}<p class="hours-note">{{ . }}</p>{{ end }}
       {{ end }}
     </div>
   </div>

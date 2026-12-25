@@ -1,11 +1,11 @@
 {
   "restaurantGuid": "422208d4-b88a-55fc-b795-9d13b9a72f06",
-  "lastUpdated": "2026-11-25T00:00:00.000+0000",
+  "lastUpdated": "2026-12-22T00:00:00.000+0000",
   "restaurantTimeZone": "America/New_York",
   "menus": [
     {
-      "name": "Dinner",
-      "guid": "d2732fef-232b-53dd-86ed-c771e5b908ca",
+      "name": "Menu",
+      "guid": "daf70445-943c-5751-a3e0-6a87267f122d",
       "description": "",
       "visibility": [
         "POS",
@@ -13,8 +13,8 @@
       ],
       "menuGroups": [
         {
-          "name": "Starters",
-          "guid": "f6edd6c3-8cb1-53c3-a603-162914559206",
+          "name": "Appetizers",
+          "guid": "7e436558-f393-5d82-b9a7-b7fb938a65d7",
           "description": "",
           "visibility": [
             "POS",
@@ -23,61 +23,88 @@
           "menuGroups": [],
           "menuItems": [
             {
-              "name": "House Bread",
-              "guid": "c277e538-63f8-5306-96ff-2f19ebc7be5c",
-              "description": "Sourdough with cultured butter and sea salt.",
-              "price": 6,
+              "name": "Chicken Bacon Cheddar Quesadilla",
+              "guid": "54b0ba2a-bbdc-5a32-a6b2-963add812115",
+              "description": "Shredded cheddar, pecan smoked bacon and seasoned chicken in a grilled flour tortilla, served with BBQ sauce and sour cream.",
+              "price": 14,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": [
-                {
-                  "name": "Vegetarian",
-                  "guid": "525ca20f-755b-57ae-bb72-b92b79a53e86"
-                }
               ]
             },
             {
-              "name": "Seasonal Soup",
-              "guid": "dad53093-4f6c-5225-b86d-c62c192fc48d",
-              "description": "Ask your server about today's preparation.",
-              "price": 8,
+              "name": "Millstone Potato Nachos",
+              "guid": "84e65e29-3186-5278-93f2-8b647a924b06",
+              "description": "House-made potato chips with pecan smoked bacon, cheddar cheese sauce, pico de gallo, sour cream and salsa.",
+              "price": 15,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": []
+              ]
             },
             {
-              "name": "Garden Salad",
-              "guid": "d3faff4d-1388-5137-a860-aeb31b58c397",
-              "description": "Local greens, shaved vegetables, cider vinaigrette.",
+              "name": "Boneless Wings",
+              "guid": "10305cd2-4e9a-5b30-af7f-b9308dc4dbd3",
+              "description": "A half pound of boneless wings tossed in mild or hot sauce, served with bleu cheese or ranch dressing.",
+              "price": 14,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Truffle Fries",
+              "guid": "98c688e9-c383-5c4a-bcde-9442f2cfcf93",
+              "description": "Crispy fries tossed in truffle oil and house seasoning, served with garlic aioli.",
               "price": 10,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": [
-                {
-                  "name": "Vegan",
-                  "guid": "f0e06e79-0fa1-5700-8b75-f14e40b869a8"
-                },
-                {
-                  "name": "Gluten-free",
-                  "guid": "0d2907d5-d6c7-5883-b2b0-619315219047"
-                }
+              ]
+            },
+            {
+              "name": "Loaded Fries",
+              "guid": "12a8b189-a2a7-5a69-9c79-d791d1fa477f",
+              "description": "Crispy fries topped with cheddar cheese sauce and chopped pecan smoked bacon.",
+              "price": 12,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Onion Rings",
+              "guid": "a55f5b2b-b0a6-5d39-ab10-e173c233c822",
+              "description": "Crispy breaded onion rings.",
+              "price": 10,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Deviled Egg Flight",
+              "guid": "53be6989-cf5d-5291-8c1e-a2f77d00b2ff",
+              "description": "A sampling of our house-made daily deviled egg varieties.",
+              "price": 11,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
               ]
             }
           ]
         },
         {
-          "name": "Mains",
-          "guid": "a15df251-d1e2-5dae-bc3f-337c1de8f693",
-          "description": "",
+          "name": "Salads",
+          "guid": "7c2b2137-9192-5857-910a-e330de0b6cb2",
+          "description": "Add a 4oz chicken breast for $3. Dressings: Ranch, Italian, Greek Vinaigrette, Honey Mustard & Bleu Cheese.",
           "visibility": [
             "POS",
             "TOAST_ONLINE_ORDERING"
@@ -85,61 +112,106 @@
           "menuGroups": [],
           "menuItems": [
             {
-              "name": "Roast Chicken",
-              "guid": "c1cd85b6-0752-5f46-9477-415e00bdc093",
-              "description": "Half chicken, root vegetables, pan jus.",
-              "price": 24,
+              "name": "Mixed Greens Salad",
+              "guid": "fce7a65d-030c-5d23-ba08-7f8c7ae0d40a",
+              "description": "Mixed greens with onions, cucumbers, cherry tomatoes and croutons.",
+              "price": 8,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": [
-                {
-                  "name": "Gluten-free",
-                  "guid": "0d2907d5-d6c7-5883-b2b0-619315219047"
-                }
               ]
             },
             {
-              "name": "Mushroom Risotto",
-              "guid": "7d779ff0-579e-54b3-a6d3-e48f64d44071",
-              "description": "Wild mushrooms, aged parmesan, herbs.",
-              "price": 20,
+              "name": "Caesar Salad",
+              "guid": "5f17089e-a3a9-5dd9-ad12-43cde644d1c7",
+              "description": "Romaine lettuce, garlic croutons and grated parmesan, tossed in house-made anchovy-free Caesar dressing.",
+              "price": 13,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": [
-                {
-                  "name": "Vegetarian",
-                  "guid": "525ca20f-755b-57ae-bb72-b92b79a53e86"
-                },
-                {
-                  "name": "Gluten-free",
-                  "guid": "0d2907d5-d6c7-5883-b2b0-619315219047"
-                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Burgers",
+          "guid": "c77d8f87-4bc8-5d77-a723-68352d64acad",
+          "description": "Served with house-made chips and a pickle. Substitute another side for only $3.",
+          "visibility": [
+            "POS",
+            "TOAST_ONLINE_ORDERING"
+          ],
+          "menuGroups": [],
+          "menuItems": [
+            {
+              "name": "Millstone Prime Burger*",
+              "guid": "6759be72-7b57-5150-b695-58d072f579fd",
+              "description": "An 8oz Certified Angus Beef steakburger with tomato, lettuce and onion, with your choice of cheese.",
+              "price": 15,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
               ]
             },
             {
-              "name": "Millstone Burger",
-              "guid": "126bd8a0-258c-5285-bba0-3d55d289a950",
-              "description": "Grass-fed beef, cheddar, pickled onion, fries.",
+              "name": "Mushroom and Swiss Burger*",
+              "guid": "5da4f421-6624-509b-a2c1-d3a1037dfc97",
+              "description": "The prime burger topped with sautéed mushrooms and Swiss cheese.",
               "price": 17,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Bacon Bleu Burger*",
+              "guid": "461575dc-5c20-5533-9bd0-b75ca976dcca",
+              "description": "The prime burger with pecan smoked bacon, topped with bleu cheese.",
+              "price": 17,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "The Pulled Pork Burger*",
+              "guid": "e4a53fbd-6f08-5f81-ac7a-393dadf705aa",
+              "description": "The prime burger topped with roasted pork, two crisp onion rings and our BBQ sauce.",
+              "price": 16.5,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Black Bean Burger",
+              "guid": "e17918cb-cd67-58e3-8dbc-36683896c712",
+              "description": "A vegetarian black bean patty topped with pico de gallo, served with tomato, lettuce and onion, with your choice of cheese.",
+              "price": 14,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
               ],
-              "itemTags": []
+              "itemTags": [
+                {
+                  "name": "Vegetarian",
+                  "guid": "941aae89-4772-5221-b053-2c9e171f821f"
+                }
+              ]
             }
           ]
         },
         {
-          "name": "Desserts",
-          "guid": "82603b01-d619-569f-b202-cdc7d97950c4",
-          "description": "",
+          "name": "Sides",
+          "guid": "ed3599b2-63a1-5c9b-81eb-99f494cbbafc",
+          "description": "$4 each",
           "visibility": [
             "POS",
             "TOAST_ONLINE_ORDERING"
@@ -147,49 +219,77 @@
           "menuGroups": [],
           "menuItems": [
             {
-              "name": "Fruit Crisp",
-              "guid": "5104b5c6-c755-5765-9c02-71e0bc97064c",
-              "description": "Oat topping, vanilla ice cream.",
-              "price": 9,
+              "name": "Veggie of the Day",
+              "guid": "3f9b6063-6713-517c-b891-679ec8620788",
+              "description": "",
+              "price": 4,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": [
-                {
-                  "name": "Vegetarian",
-                  "guid": "525ca20f-755b-57ae-bb72-b92b79a53e86"
-                }
               ]
             },
             {
-              "name": "Chocolate Torte",
-              "guid": "5a9d8bf1-d4f1-5599-ba04-54379fce0093",
-              "description": "Flourless, with whipped cream.",
-              "price": 9,
+              "name": "Fries",
+              "guid": "175b6b3a-c0dc-5375-85cb-5a9f6cf97ff2",
+              "description": "",
+              "price": 4,
               "pricingStrategy": "BASE_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": [
-                {
-                  "name": "Vegetarian",
-                  "guid": "525ca20f-755b-57ae-bb72-b92b79a53e86"
-                },
-                {
-                  "name": "Gluten-free",
-                  "guid": "0d2907d5-d6c7-5883-b2b0-619315219047"
-                }
+              ]
+            },
+            {
+              "name": "Onion Rings",
+              "guid": "ad519ea0-473a-5e3f-b309-ab7200b1ff15",
+              "description": "",
+              "price": 4,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Seasoned Rice",
+              "guid": "9f4695a2-346b-57dd-8752-ad7d7aa6e4bc",
+              "description": "",
+              "price": 4,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Savory Mac n’ Cheese",
+              "guid": "d5948f16-d598-5247-91f0-bc9b8cf889a9",
+              "description": "",
+              "price": 4,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
+            },
+            {
+              "name": "Spicy Slaw",
+              "guid": "d410016a-64ce-588f-91d5-cd5b59d7d802",
+              "description": "",
+              "price": 4,
+              "pricingStrategy": "BASE_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
               ]
             }
           ]
         },
         {
           "name": "Drinks",
-          "guid": "71cf1d7e-1e82-5380-b2fe-2e9f029de558",
-          "description": "Ask about our rotating taps and wine list.",
+          "guid": "5cec51d2-2fb8-5a81-8bfe-3efd5b2074c2",
+          "description": "",
           "visibility": [
             "POS",
             "TOAST_ONLINE_ORDERING"
@@ -197,40 +297,48 @@
           "menuGroups": [],
           "menuItems": [
             {
-              "name": "Local Draft Beer",
-              "guid": "54e89eb2-6f5a-549b-85aa-ef973d4fc1c3",
+              "name": "Coke Products",
+              "guid": "a9a62054-0804-5502-9afc-3555a1efc654",
               "description": "",
-              "price": 7,
-              "pricingStrategy": "BASE_PRICE",
+              "price": null,
+              "pricingStrategy": "OPEN_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": []
+              ]
             },
             {
-              "name": "House Wine",
-              "guid": "89298703-3075-59e0-bcfe-29d6752dca61",
-              "description": "Red or white, by the glass.",
-              "price": 9,
-              "pricingStrategy": "BASE_PRICE",
+              "name": "Coffee",
+              "guid": "b4071622-e0c3-56f0-bce1-72e79f935b8f",
+              "description": "",
+              "price": null,
+              "pricingStrategy": "OPEN_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": []
+              ]
             },
             {
-              "name": "Coffee or Tea",
-              "guid": "7ce72eda-71f9-598e-8f9c-08e601887352",
+              "name": "Sweet Tea",
+              "guid": "68b4cf87-c8bc-568e-8e71-53fec6217998",
               "description": "",
-              "price": 3,
-              "pricingStrategy": "BASE_PRICE",
+              "price": null,
+              "pricingStrategy": "OPEN_PRICE",
               "visibility": [
                 "POS",
                 "TOAST_ONLINE_ORDERING"
-              ],
-              "itemTags": []
+              ]
+            },
+            {
+              "name": "Unsweet Tea",
+              "guid": "0c321812-0bef-59d4-ac11-7357c2944bd9",
+              "description": "",
+              "price": null,
+              "pricingStrategy": "OPEN_PRICE",
+              "visibility": [
+                "POS",
+                "TOAST_ONLINE_ORDERING"
+              ]
             }
           ]
         }

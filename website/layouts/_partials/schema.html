@@ -1,0 +1,80 @@
+{{/* Schema.org structured data for search engines (JSON-LD).
+     Business details come from hugo.toml; hours from data/hours.json;
+     the menu (menu page only) from data/menu.json. */}}
+{{ $p := site.Params }}
+{{ $address := dict
+  "@type" "PostalAddress"
+  "streetAddress" $p.business.streetAddress
+  "addressLocality" $p.business.locality
+  "addressRegion" $p.business.region
+  "postalCode" $p.business.postalCode
+  "addressCountry" "US"
+}}
+
+{{/* Opening hours, one entry per open day */}}
+{{ $hours := slice }}
+{{ $schedules := hugo.Data.hours.schedules }}
+{{ range $day := slice "monday" "tuesday" "wednesday" "thursday" "friday" "saturday" "sunday" }}
+  {{ with index $schedules.weekSchedule $day }}
+    {{ $s := index $schedules.daySchedules . }}
+    {{ $hours = $hours | append (dict
+      "@type" "OpeningHoursSpecification"
+      "dayOfWeek" (title $day)
+      "opens" (substr $s.openTime 0 5)
+      "closes" (substr $s.closeTime 0 5)
+    ) }}
+  {{ end }}
+{{ end }}
+
+{{ $restaurant := dict
+  "@context" "https://schema.org"
+  "@type" "Restaurant"
+  "@id" (printf "%s#restaurant" ("/" | absURL))
+  "name" site.Title
+  "description" $p.description
+  "url" ("/" | absURL)
+  "telephone" (printf "+1-%s" $p.phone)
+  "email" $p.email
+  "address" $address
+  "servesCuisine" $p.business.cuisine
+  "priceRange" $p.business.priceRange
+  "image" (slice ($p.shareImage | absURL) ($p.heroImage | absURL))
+  "logo" ("images/icon.png" | absURL)
+  "hasMenu" ((site.GetPage "/menu").Permalink)
+  "openingHoursSpecification" $hours
+}}
+
+{{/* On the menu page, include the full menu */}}
+{{ if eq .Section "menu" }}
+  {{ $sections := slice }}
+  {{ range hugo.Data.menu.menus }}
+    {{ if partial "menu-visible.html" . }}
+      {{ range .menuGroups }}
+        {{ if partial "menu-visible.html" . }}
+          {{ $items := slice }}
+          {{ range .menuItems }}
+            {{ if partial "menu-visible.html" . }}
+              {{ $item := dict "@type" "MenuItem" "name" (strings.TrimSuffix "*" .name) }}
+              {{ with .description }}{{ $item = merge $item (dict "description" .) }}{{ end }}
+              {{ with .price }}
+                {{ $item = merge $item (dict "offers" (dict "@type" "Offer" "price" (printf "%.2f" (float .)) "priceCurrency" "USD")) }}
+              {{ end }}
+              {{ $items = $items | append $item }}
+            {{ end }}
+          {{ end }}
+          {{ $section := dict "@type" "MenuSection" "name" .name "hasMenuItem" $items }}
+          {{ with .description }}{{ $section = merge $section (dict "description" .) }}{{ end }}
+          {{ $sections = $sections | append $section }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $restaurant = merge $restaurant (dict "hasMenu" (dict
+    "@type" "Menu"
+    "name" (printf "%s Menu" site.Title)
+    "url" .Permalink
+    "hasMenuSection" $sections
+  )) }}
+{{ end }}
+
+<script type="application/ld+json">{{ $restaurant | jsonify | safeJS }}</script>
